@@ -1,0 +1,32 @@
+name: Auto Weather & PM2.5
+
+on:
+  workflow_dispatch: # ปุ่มกดรันทดสอบเองได้ทันที
+  schedule:
+    - cron: '*/30 * * * *' # รันอัตโนมัติทุก ๆ 30 นาที
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run script
+        run: python counter.py
+
+      - name: Commit and push updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add count_state.json
+          git diff --staged --quiet || git commit -m "Update temp & PM2.5"
+          git push
