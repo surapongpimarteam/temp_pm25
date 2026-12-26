@@ -5,9 +5,11 @@ from datetime import datetime, timezone, timedelta
 STATE_FILE = "count_state.json"
 
 # พิกัด (ตัวอย่าง: เชียงใหม่) - หากต้องการเปลี่ยนเป็นจังหวัดอื่นแก้เลขตรงนี้ได้
-LAT = 18.7883
-LON = 98.9853
-
+#LAT = 18.7883
+#LON = 98.9853
+# พิกัด (ตัวอย่าง: แพร่) - หากต้องการเปลี่ยนเป็นจังหวัดอื่นแก้เลขตรงนี้ได้
+LAT = 18.1446
+LON = 100.1403
 def fetch_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "ESP32-GitHub-Weather/1.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
